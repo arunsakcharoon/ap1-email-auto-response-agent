@@ -1,10 +1,17 @@
 import os
 import anthropic
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
 app = Flask(__name__)
+
+POMODORO_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'PWA projects', 'p6-pomodoro-focus-timer')
+
+@app.route('/pomodoro/')
+@app.route('/pomodoro/<path:filename>')
+def pomodoro(filename='index.html'):
+    return send_from_directory(os.path.abspath(POMODORO_DIR), filename)
 
 @app.route("/")
 def index():
